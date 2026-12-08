@@ -1,0 +1,30 @@
+name: GT changes to ECPO
+on:
+  push:
+    branches: [master]
+    paths: ['jingbao-textGT/**']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: List changed entries
+        run: python3 tools/gt_changes.py "${{ github.event.before }}" "${{ github.sha }}" > report.md
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s report.md ] || exit 0
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # GitHub limits issue bodies to 65536 characters
+          if [ "$(wc -c < report.md)" -gt 60000 ]; then
+            echo "Too many changes for an issue. Full list: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > report.md
+          fi
+          gh issue create --title "Update ECPO: ground truth changed (${GITHUB_SHA::7})" --body-file report.md
