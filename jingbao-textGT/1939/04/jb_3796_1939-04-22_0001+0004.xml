@@ -407,6 +407,27 @@
 			</p>
 		</div>	
 		<div type="image" itemid="350">
+			<!-- Map labels; comments give the corresponding wording in J. F. Horrabin, An Atlas of Current Affairs (1938), Map 34. Order: legend, places roughly north to south, scale. Key: "uncertain" refers to the reading of the Chinese characters on the scan, not to the Horrabin wording; "not labelled in Horrabin" means that Horrabin's map has no such label (the English name then translates the Chinese) -->
+			<p mode="horizontal-tb" dir="ltr">
+				新猶太國<lb/> <!-- legend: New Jewish State -->
+				新阿剌伯國<lb/> <!-- legend: New Arab State -->
+				新託管區域<lb/> <!-- legend: New Mandate Area -->
+				黎巴嫩<lb/> <!-- LEBANON -->
+				敍利亞<lb/> <!-- SYRIA -->
+				海發<lb/> <!-- Haifa -->
+				拿撒勒<lb/> <!-- Nazareth; uncertain -->
+				加里里海<lb/> <!-- SEA OF GALILEE -->
+				特拉阿未夫<lb/> <!-- Tel Aviv; uncertain -->
+				雅發<lb/> <!-- Jaffa -->
+				耶路撒冷<lb/> <!-- Jerusalem -->
+				外約旦<lb/> <!-- TRANSJORDAN -->
+				死海<lb/> <!-- DEAD SEA -->
+				加薩<lb/> <!-- Gaza; uncertain -->
+				比爾沙巴<lb/> <!-- Beersheba; uncertain -->
+				埃及<lb/> <!-- EGYPT -->
+				亞喀巴<lb/> <!-- Akaba; uncertain -->
+				0　50　100　哩<lb/> <!-- scale: 0, 50, 100 Miles -->
+			</p>
 			<p> 
 				（國際時事地圖之二）<lb/>
 			</p>

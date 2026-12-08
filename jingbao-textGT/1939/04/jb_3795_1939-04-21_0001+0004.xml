@@ -159,7 +159,41 @@
                       際時事的研究、<lb/>
                   </p>
             </div>
-            <div type="image" itemid="412"/>
+            <div type="image" itemid="412">
+                <!-- Map labels; comments give the corresponding wording in J. F. Horrabin, An Atlas of Current Affairs (1938), Map 14. Order: grouped roughly by area, not in strict geographical order: northern shores and islands, North African coast, central and eastern Mediterranean, legend. Key: "uncertain" refers to the reading of the Chinese characters on the scan, not to the Horrabin wording; "not labelled in Horrabin" means that Horrabin's map has no such label (the English name then translates the Chinese) -->
+                <p mode="horizontal-tb" dir="ltr">
+                    熱那亞<lb/> <!-- Genoa -->
+                    馬賽<lb/> <!-- Marseilles -->
+                    土倫<lb/> <!-- Toulon; uncertain -->
+                    阜姆<lb/> <!-- Fiume -->
+                    薩拉<lb/> <!-- Zara -->
+                    阿雅修<lb/> <!-- Ajaccio; uncertain -->
+                    馬佐卡島<lb/> <!-- Majorca -->
+                    那不勒斯<lb/> <!-- Naples -->
+                    卡利阿利<lb/> <!-- Cagliari -->
+                    大蘭多<lb/> <!-- Taranto -->
+                    墨西拿<lb/> <!-- Messina -->
+                    直波罗陀<lb/> <!-- Gibraltar; uncertain -->
+                    囗得<lb/> <!-- Ceuta; first character illegible; uncertain -->
+                    莫斯太囗囗囗<lb/> <!-- Mostaganem; last three characters illegible, possibly 甘 愛 姆; uncertain -->
+                    阿蘭<lb/> <!-- Oran -->
+                    阿尔及尔<lb/> <!-- Algiers; uncertain -->
+                    比塞大<lb/> <!-- Bizerta -->
+                    突尼斯<lb/> <!-- TUNIS -->
+                    班太雷利亞島<lb/> <!-- Pantellaria; uncertain -->
+                    馬耳他島<lb/> <!-- Malta -->
+                    罗得島<lb/> <!-- Rhodes -->
+                    塞浦路斯<lb/> <!-- Cyprus -->
+                    海發<lb/> <!-- Haifa -->
+                    的黎波里<lb/> <!-- Tripoli -->
+                    班加西<lb/> <!-- Bengazi -->
+                    亞力山大<lb/> <!-- Alexandria -->
+                    蘇彝士<lb/> <!-- Suez -->
+                    英國<lb/> <!-- legend: British -->
+                    法國<lb/> <!-- legend: French -->
+                    意國<lb/> <!-- legend: Italian -->
+                </p>
+            </div>
         </div>
         <div type="article" itemid="275">
             <p>

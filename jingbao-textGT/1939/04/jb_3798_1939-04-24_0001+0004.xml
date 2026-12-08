@@ -312,7 +312,36 @@
                     西部地中海的爭霸<lb/>
                 </p>
             </div>
-            <div type="image" itemid="365"/>
+            <div type="image" itemid="365">
+<!-- Map labels; comments give the corresponding wording in J. F. Horrabin, An Atlas of Current Affairs (1938), Map 16. Key: "uncertain" refers to the reading of the Chinese characters on the scan, not to the Horrabin wording; "not labelled in Horrabin" means that Horrabin's map has no such label (the English name then translates the Chinese) -->
+<p mode="horizontal-tb" dir="ltr">
+法國<lb/> <!-- FRANCE -->
+西班牙<lb/> <!-- SPAIN -->
+意國<lb/> <!-- ITALY -->
+摩洛哥<lb/> <!-- MOROCCO -->
+阿尔及尔<lb/> <!-- ALGERIA -->
+突尼斯<lb/> <!-- TUNIS -->
+希洪<lb/> <!-- Gijon; uncertain -->
+馬德里<lb/> <!-- Madrid -->
+巴塞罗那<lb/> <!-- Barcelona; uncertain -->
+伐侖西亞<lb/> <!-- Valencia; uncertain -->
+馬拉加<lb/> <!-- Malaga; uncertain -->
+直波罗陀<lb/> <!-- Gibraltar; uncertain -->
+丹吉尔<lb/> <!-- Tangier -->
+阿蘭<lb/> <!-- Oran -->
+阿尔及尔<lb/> <!-- Algiers -->
+比塞大<lb/> <!-- Bizerta -->
+馬賽<lb/> <!-- Marseilles -->
+罗馬<lb/> <!-- Rome -->
+馬佐卡島<lb/> <!-- Majorca -->
+班泰雷利亞島<lb/> <!-- Pantelleria; uncertain -->
+馬耳他島<lb/> <!-- Malta -->
+至蘇彝士<lb/> <!-- to Suez -->
+法國與南非間之交通線<lb/> <!-- legend: French communications with North African colonies (Chinese appears to read 南非, South Africa); uncertain -->
+英國至東方之航綫<lb/> <!-- legend: British main route to East -->
+0　250　500　哩　1000<lb/> <!-- scale: 0, 250, 500, 1000 Miles -->
+</p>
+</div>
             <div type="other">
                 <p>
 
