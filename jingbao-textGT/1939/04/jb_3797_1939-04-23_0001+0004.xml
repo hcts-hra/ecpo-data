@@ -331,7 +331,27 @@
 				<p mode="horizontal-tb" dir="rtl">
 					國際時事地圖之三－意大利與紅海<lb/>
 				</p>
-			</div>
+
+<!-- Map labels; comments give the corresponding wording in J. F. Horrabin, An Atlas of Current Affairs (1938), Map 15. Key: "uncertain" refers to the reading of the Chinese characters on the scan, not to the Horrabin wording; "not labelled in Horrabin" means that Horrabin's map has no such label (the English name then translates the Chinese) -->
+<p mode="horizontal-tb" dir="ltr">
+意大利<lb/> <!-- ITALY -->
+罗得島<lb/> <!-- Rhodes -->
+利比亞<lb/> <!-- Libya -->
+埃及<lb/> <!-- Egypt -->
+尼罗河<lb/> <!-- Nile; uncertain -->
+蘇丹<lb/> <!-- Sudan -->
+紅海<lb/> <!-- Red Sea -->
+阿剌伯<lb/> <!-- Arabia -->
+也門<lb/> <!-- Yemen -->
+亞丁<lb/> <!-- Aden -->
+厄立特利亞<lb/> <!-- Eritrea; uncertain -->
+法屬<lb/> <!-- FR. (French Somaliland) -->
+英屬<lb/> <!-- BRIT. (British Somaliland) -->
+阿比西尼亞<lb/> <!-- ETHIOPIAN EMPIRE -->
+索馬利蘭(意)<lb/> <!-- Ital. Somaliland; uncertain -->
+0　500　1000　2000　哩<lb/> <!-- scale: 0, 500, 1000, 2000 Miles -->
+</p>
+</div>
 			<div type="other">
 				<p>
 					（説明）意大利<lb/>

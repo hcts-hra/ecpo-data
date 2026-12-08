@@ -128,7 +128,36 @@
                 </p>
         </div>
             <div type="article" itemid="663">
-                <div type="image" itemid="380"/>
+                <div type="image" itemid="380">
+<!-- Map labels; comments give the corresponding wording in J. F. Horrabin, An Atlas of Current Affairs (1938), Map 1. Key: "uncertain" refers to the reading of the Chinese characters on the scan, not to the Horrabin wording; "not labelled in Horrabin" means that Horrabin's map has no such label (the English name then translates the Chinese) -->
+<p mode="horizontal-tb" dir="ltr">
+北海<lb/> <!-- North Sea; not labelled in Horrabin -->
+瑞典<lb/> <!-- SWEDEN -->
+丹麥<lb/> <!-- DENMARK -->
+英吉利<lb/> <!-- England; not labelled in Horrabin -->
+倫敦<lb/> <!-- London -->
+巴黎<lb/> <!-- Paris -->
+法蘭西<lb/> <!-- FRANCE -->
+德意志<lb/> <!-- GERMANY -->
+柏林<lb/> <!-- Berlin -->
+華沙<lb/> <!-- Warsaw -->
+波蘭<lb/> <!-- POLAND -->
+捷克<lb/> <!-- CZECHO-SLOVAKIA -->
+匈牙利<lb/> <!-- HUNGARY -->
+瑞士<lb/> <!-- SWITZ. -->
+意大利<lb/> <!-- ITALY -->
+羅馬<lb/> <!-- Rome -->
+南斯拉夫<lb/> <!-- YUGO-SLAVIA -->
+阿爾巴尼亞<lb/> <!-- ALBANIA; uncertain -->
+西班牙<lb/> <!-- SPAIN -->
+馬佐卡島<lb/> <!-- Majorca -->
+科西嘉<lb/> <!-- Corsica; not labelled in Horrabin; uncertain -->
+薩丁<lb/> <!-- Sardinia; not labelled in Horrabin; uncertain -->
+西西里<lb/> <!-- Sicily; not labelled in Horrabin; uncertain -->
+地中海<lb/> <!-- Mediterranean; not labelled in Horrabin -->
+突尼斯<lb/> <!-- Tunis; not labelled in Horrabin -->
+</p>
+</div>
                 <div type="other">
                  <p dir="rtl" mode="horizontal-tb"> 
                      柏林羅馬軸心⋯⋯國際時事地圖之六<lb/>
