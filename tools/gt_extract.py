@@ -1,17 +1,17 @@
-# ECPO-vm-17: Volltexte aus dem Jing-bao-GT (ecpo-data/jingbao-textGT) je ECPO-Eintrag extrahieren.
+# ECPO-vm-17: extract full texts from the Jing bao ground truth (ecpo-data/jingbao-textGT) per ECPO entry.
 #
-# Aufruf: python -I gt_extract.py <jingbao-textGT> <out.json>
+# Usage: python -I gt_extract.py <jingbao-textGT> <out.json>
 #
-# Regeln (Entscheidungen des Nutzers, 2026-11-20):
-#  - Zeilenumbrüche wie im GT: jedes <lb/> = neue Zeile (CRLF wie bei Formulareingaben).
-#  - Varianten: Nennt ein Kommentar die gedruckte Variante mit eigenem Code Point
-#    („「與」 was written as 「与」“, „yitizi𢘤“), wird die Variante eingesetzt.
-#  - Zeichen ohne Code Point (U+E111 bzw. &gaiji;) -> 〓 (U+3013); steht direkt danach ein
-#    Kommentar mit Zeichenbeschreibung (IDS, ⿰…), dann 〓[⿰扌甯].
-#  - <r> (gedrehte Zeichen): Inhalt bleibt, Markup entfällt.
-#  - Alle übrigen Kommentare sind Bearbeitungshinweise und gehören nicht zum Text. Sie werden
-#    getrennt ausgegeben: auskommentierter chinesischer Text (Anzeigen 1920/1930, einige Bilder)
-#    als "comment_text", englische Bildbeschreibungen als "comment_desc", der Rest als "notes".
+# Rules (decided 2026-11-20):
+#  - Line breaks as in the GT: every <lb/> starts a new line (CRLF, as in form input).
+#  - Variants: if a comment names the printed variant with its own code point
+#    ("「與」 was written as 「与」", "yitizi𢘤"), the variant is inserted.
+#  - Characters without a code point (U+E111 or &gaiji;) -> 〓 (U+3013); if a comment with a
+#    character description (IDS, ⿰…) follows directly, then 〓[⿰扌甯].
+#  - <r> (rotated characters): the content stays, the markup is dropped.
+#  - All other comments are editing notes and not part of the text. They are returned separately:
+#    commented-out Chinese text (advertisements 1920/1930, some images) as "comment_text",
+#    English image descriptions as "comment_desc", the rest as "notes".
 import sys, os, re, glob, json, collections
 
 GAIJI = ''
@@ -27,14 +27,14 @@ def classify(c):
     if re.search(r'font-dependent', s): return 'note'
     if re.search(r'rotat', s): return 'note'
     if re.search(r'variant|yitizi', s): return 'variant'
-    if re.search('[' + IDC + ']', s) and '\n' not in s: return 'note'   # Zeichenbeschreibung (IDS)
+    if re.search('[' + IDC + ']', s) and '\n' not in s: return 'note'   # character description (IDS)
     if re.search(CJK, s) and not re.search(r'[A-Za-z]{3,}', s): return 'text'
     if s.startswith('content:'): return 'text'
     if re.match(r"(It is|It's|This is|There is|There are|meilanfang)", s): return 'desc'
     return 'note'
 
 def variant_pairs(c):
-    """Liste von (Normalzeichen, Variante); Normalzeichen None = Zeichen direkt vor dem Kommentar."""
+    """List of (standard character, variant); standard None = the character right before the comment."""
     m = re.search(r'yitizi\s*(' + CJK + ')', c)
     if m: return [(None, m.group(1))]
     m = re.search(r'^(.*?)(?:was|is|are|were) written as(.*)$', c, re.S)
@@ -56,7 +56,7 @@ def strip_tags(s):
 
 def clean_lines(s):
     s = s.replace('&gt;', '>').replace('&lt;', '<').replace('&amp;', '&')
-    # auskommentierte Texte (v. a. Anzeigen) enthalten <lb/> als Text -> ebenfalls Zeilenumbruch
+    # commented-out texts (mainly advertisements) contain <lb/> as text -> also a line break
     s = re.sub(r'<lb\s*/>', '\n', s)
     lines = []
     for ln in s.split('\n'):
@@ -68,7 +68,7 @@ def process_item(raw, log):
     """raw = inner XML of one item div (comments still in place)."""
     raw = raw.replace('&gaiji;', GAIJI)
     out = {'comment_text': [], 'comment_desc': [], 'notes': [], 'variants': [], 'gaiji': []}
-    # 1. Varianten: an der Stelle des Kommentars das Normalzeichen ersetzen
+    # 1. Variants: replace the standard character at the position of the comment
     def var_sub(m):
         return m.group(0)
     pieces = re.split(r'(<!--.*?-->)', raw, flags=re.S)
@@ -80,13 +80,13 @@ def process_item(raw, log):
         if k == 'variant':
             pairs = variant_pairs(c)
             ids = ids_of(c.replace(' ', ''))
-            if not pairs and ids and text.rstrip().endswith(GAIJI):   # Variante ohne Code Point
+            if not pairs and ids and text.rstrip().endswith(GAIJI):   # variant without a code point
                 j = text.rstrip().rfind(GAIJI)
                 text = text[:j] + GETA + '[' + ids + ']' + text[j+1:]
                 out['gaiji'].append(ids)
             if not pairs: out['notes'].append('Variante ohne Code Point/unklar: ' + ' '.join(c.split()))
             for x, y in pairs:
-                if x is None:          # yitizi: Zeichen direkt vor dem Kommentar
+                if x is None:          # yitizi: the character right before the comment
                     m = re.search(r'(' + CJK + r')(\s*(?:<[^>]+>\s*)*)$', text)
                     if m:
                         out['variants'].append((m.group(1), y)); text = text[:m.start(1)] + y + m.group(2)
@@ -104,7 +104,7 @@ def process_item(raw, log):
                 j = text.rstrip().rfind(GAIJI)
                 text = text[:j] + GETA + '[' + ids + ']' + text[j+1:]
                 out['gaiji'].append(ids)
-            # ohne Platzhalter davor beschreibt der Kommentar nur die Glyphe eines vorhandenen Zeichens
+            # without a placeholder before it, the comment only describes the glyph of an existing character
             out['notes'].append(' '.join(c.split()))
     n_plain = text.count(GAIJI)
     text = text.replace(GAIJI, GETA)
@@ -113,9 +113,8 @@ def process_item(raw, log):
     return out
 
 def items_of(xml):
-    """Liefert (type, itemid, inneres XML) für jedes div mit itemid; verschachtelte divs sind
-    im GT bei Einträgen nicht vorhanden (geprüft), deshalb genügt die Suche bis zum nächsten </div>
-    unter Beachtung der Verschachtelung."""
+    """Yield (type, itemid, inner XML) for every div with an itemid. The end of each div is found
+    by counting nesting levels; nested entries are removed by drop_nested_items."""
     for m in re.finditer(r'<div\b([^>]*?)(/?)>', xml):
         a = m.group(1)
         t = re.search(r'type="([^"]+)"', a); i = re.search(r'itemid="(\d+)"', a)
@@ -131,8 +130,8 @@ def items_of(xml):
                 yield t.group(1), int(i.group(1)), drop_nested_items(xml[pos:pos + n.start()]); break
 
 def drop_nested_items(inner):
-    """Verschachtelte Einträge (v. a. Bilder in Artikeln/Anzeigen, mit eigener itemid) gehören
-    nicht zum Text des umgebenden Eintrags; sie werden als eigene Einträge ausgegeben."""
+    """Nested entries (mainly images inside articles/advertisements, with their own itemid) are not
+    part of the surrounding entry's text; they are returned as entries of their own."""
     out, pos = '', 0
     for m in re.finditer(r'<div\b[^>]*itemid="\d+"[^>]*?(/?)>', inner):
         if m.start() < pos: continue
@@ -159,8 +158,8 @@ def main(gtdir, outjson):
             key = f'{t}:{i}'
             date = fold.split('_')[2]
             if key in res and res[key]['date'] != date:
-                key = f'{t}:{i}@{date}'    # itemid im GT an zwei Tagen vergeben (GT-Fehler); gt_plan wählt per Datum
-            if key in res:   # Eintrag über zwei Doppelseiten verteilt
+                key = f'{t}:{i}@{date}'    # itemid used on two days in the GT (GT error); gt_plan selects by date
+            if key in res:   # entry spread over two double pages
                 prev = res[key]
                 prev['text'] = (prev['text'] + '\r\n' + r['text']).strip('\r\n')
                 for k in ('comment_text', 'comment_desc', 'notes', 'variants', 'gaiji'): prev[k] += r[k]
