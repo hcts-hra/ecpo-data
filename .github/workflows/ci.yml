@@ -13,3 +13,25 @@ jobs:
         run: xmllint --noout --relaxng ecpo.rng jingbao-textGT/19*/*/*.xml
       - name: Check file names, xml:id and itemid
         run: python3 tools/check_gt.py
+
+  report-preview:
+    # Dry run of the issue report (gt-ecpo-update.yml) for a pull request: nothing is created,
+    # the result is only shown in the summary of this run. A crash of the script fails the job.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Preview the ground-truth report
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base=$(git merge-base "$BASE" "$HEAD")
+          python3 tools/gt_changes.py "$base" "$HEAD" > report.md
+          [ -s report.md ] || { echo "No ground-truth text changes."; exit 0; }
+          echo "$(grep -c '^## \[ \]' report.md) entries changed."
+          # a step summary may be at most 1 MiB
+          if [ "$(wc -c < report.md)" -lt 900000 ]; then cat report.md >> "$GITHUB_STEP_SUMMARY"; fi
